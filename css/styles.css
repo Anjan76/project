@@ -1,0 +1,76 @@
+h1{
+    font-size: 80px;
+    width: max;
+    font-weight: 700;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    text-align: center;
+}
+img{
+    border-radius: 10px;
+}
+h2{
+    color: rgb(246, 241, 241);
+    font-size: 50px;
+    font-weight: 600;
+    background-color: rgb(179, 127, 227);
+    border-radius: 5px;
+    padding: 10px;
+}
+button{
+    border-radius: 5px;
+    border-color:rgb(184, 132, 234)
+}
+.profileAttributes{
+    font-size: 25px;
+    font-weight: 200;
+}
+header{
+    background: linear-gradient(to right, #1b0233, #8d58d3);
+    padding: 10px;
+    color: white;
+    height: fit-content;
+    border-radius: 10px;
+    text-align:left;
+    font-size: 50px;
+    font-weight: 400;
+}
+input{
+    width: 4in;
+    border-radius: 5px;
+    border-color: blueviolet;
+    box-shadow: #0a0c0b;
+}
+span{
+    font-weight: 600;
+}
+.dictAttributes{
+    font-size: 20px;
+    font-weight: 400;
+}
+.weatherAttributes{
+    font-size: 25px;
+    font-weight: 500;
+    text-align: center;
+}
+.redText{
+    color: red;
+}
+
+footer{
+    background: linear-gradient(to bottom, #c2b6cd, #8d58d3);
+    padding: 10px;
+    color: white;
+    height: fit-content;
+    border-radius: 10px;
+    text-align:left;
+    font-size: 15px;
+    font-weight: 100;
+}
+
+@media(max-width: 800px){
+    body {
+        background-color: #6e0ee3;
+        color: #fff;
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    }
+}

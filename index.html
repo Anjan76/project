@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Project</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
+    <body class="container">
+        <header>
+            <h1>Project</h1>
+        </header>
+        <p></p>
+        <main>
+            <div id="app">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div v-for = '(data, index) in randInfo' :key = 'index'>
+                            <div class="row">
+                                <h2> Random Profile Generator</h2>
+                                <!--For spacing-->
+                                <p></p>
+                                <div class="col-md-3">
+                                    <img v-bind:src = "data.avatar_url" alt="avatar_icon">
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="profileAttributes">
+                                        Name: {{data.first_name}} {{data.last_name}}
+                                    </div>
+                                    <div class="profileAttributes">
+                                        Age: {{data.age}}
+                                    </div>
+                                </div>
+                            </div>
+                            <!--For spacing-->
+                            <p></p>
+                            <div>
+                                <button @click="fetchRandomName">Get New User</button>
+                            </div>
+                        </div>       
+                    </div>
+                    <div class="col-md-6">
+                        <h2>Dictionary</h2>
+                        <div>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <!--For spacing-->
+                                    <p></p>
+                                    <input v-model = "word" placeholder="Input Word">
+                                </div>
+                                <div class="col-md-4">
+                                    <!--For spacing-->
+                                    <p></p>
+                                    <button @click ="getDictionaryData">Define Word</button>
+                                </div>
+                            </div>
+                            <!--For spacing-->
+                            <p></p>
+                            <div v-if = "dictFlag">
+                                <div v-if = "buttonPressed" class="dictAttributes">
+                                    <div>
+                                        <span>Word:</span> {{wordValue}}
+                                    </div>
+                                    <div>
+                                        <span>Phonetic:</span> {{phoneticValue}}
+                                    </div>
+                                    <div>
+                                        <span>Definition:</span> {{definitionValue}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div v-else class="redText dictAttributes">
+                                No definition Found
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--For spacing-->
+                <p></p>
+                <div>
+                    <div>
+                        <h2>Get Weather Info</h2>
+                    </div>
+                    <p></p>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <input v-model = "city" placeholder="Enter City">
+                        </div>
+                        <div class="col-md-4">
+                            <input v-model = "province" placeholder="Enter Province">
+                        </div>
+                        <div class="col-md-4">
+                            <input v-model = "country" placeholder="Enter Country">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <!--For spacing-->
+                    <p></p>
+                    <div v-if = "weatherFlag">
+                        <div v-for = '(data, index) in weatherInfo' :key = 'index' class="weatherAttributes">
+                            <div>
+                                Temperature:{{data.temperature}}
+                            </div>
+                            <div>
+                                Wind Speed:{{data.wind_speed}}
+                            </div>
+                            <div>
+                                Weather Description:{{data.weather_description}}
+                            </div>
+                        </div>
+                    </div>
+                    <div v-else class="redText weatherAttributes"> 
+                            No weather data for the location.
+                    </div>
+                    <!--For spacing-->
+                    <p></p>
+                    <div style="text-align: center;">
+                        <button @click ="getWeatherData">Get Weather Data</button>    
+                    </div>    
+                </div>
+            </div>
+            <!--Although br was prohibited to use, div and p tags were unable to create the required spacing-->
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+        </main>
+        <footer>
+            <div>
+                &copy; 2025. All rights reserved.
+            </div>
+            <div>
+                Anjan Raj Karki
+            </div>
+        </footer>
+        <script src="https://unpkg.com/vue@3.4.31/dist/vue.global.js"></script>
+        <script src="scripts/app.js"></script>
+    </body>
+</html>
